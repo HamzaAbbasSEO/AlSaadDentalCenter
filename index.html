@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>عيادة السعد لطب الأسنان | Al Saad Dental Clinic</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#0f766e;
+      --secondary:#14b8a6;
+      --dark:#0f172a;
+      --light:#f8fafc;
+      --white:#ffffff;
+      --gray:#64748b;
+      --border:#e2e8f0;
+      --shadow:0 10px 35px rgba(15,118,110,0.12);
+      --gradient:linear-gradient(135deg,#0f766e,#14b8a6);
+    }
+
+    body{
+      font-family:'Cairo',sans-serif;
+      background:var(--light);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .container{
+      width:min(1200px,90%);
+      margin:auto;
+    }
+
+    /* HEADER */
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+      gap:20px;
+    }
+
+    .logo{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo h2{
+      font-size:1.4rem;
+      color:var(--primary);
+      font-weight:800;
+    }
+
+    .logo span{
+      font-size:0.82rem;
+      color:var(--gray);
+      margin-top:-4px;
+    }
+
+    nav{
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+
+    nav a{
+      color:var(--dark);
+      font-weight:600;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav a:hover{
+      color:var(--primary);
+    }
+
+    .nav-btn{
+      background:var(--gradient);
+      color:white;
+      padding:12px 22px;
+      border-radius:50px;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding-top:120px;
+      background:
+      linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.92)),
+      radial-gradient(circle at top left, rgba(20,184,166,0.15), transparent 40%);
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-text .badge{
+      display:inline-block;
+      background:rgba(20,184,166,0.1);
+      color:var(--primary);
+      padding:10px 18px;
+      border-radius:40px;
+      font-size:0.9rem;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .hero-text h1{
+      font-size:3.4rem;
+      line-height:1.3;
+      margin-bottom:18px;
+      font-weight:800;
+    }
+
+    .hero-text h1 span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      color:var(--gray);
+      font-size:1.08rem;
+      line-height:2;
+      margin-bottom:28px;
+    }
+
+    .quote{
+      font-size:1.15rem;
+      font-weight:700;
+      color:var(--primary);
+      margin-bottom:30px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:50px;
+      font-weight:700;
+      transition:0.3s;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn-primary{
+      background:var(--gradient);
+      color:white;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .btn-outline{
+      border:2px solid var(--primary);
+      color:var(--primary);
+    }
+
+    .btn-outline:hover{
+      background:var(--primary);
+      color:white;
+    }
+
+    .hero-image{
+      position:relative;
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:32px;
+      box-shadow:0 25px 60px rgba(0,0,0,0.15);
+      object-fit:cover;
+    }
+
+    .floating-card{
+      position:absolute;
+      bottom:-20px;
+      left:-20px;
+      background:white;
+      padding:18px 22px;
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .floating-card i{
+      width:55px;
+      height:55px;
+      background:rgba(20,184,166,0.1);
+      color:var(--primary);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.4rem;
+    }
+
+    .floating-card h4{
+      font-size:1rem;
+      margin-bottom:4px;
+    }
+
+    .floating-card p{
+      font-size:0.85rem;
+      color:var(--gray);
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title span{
+      color:var(--primary);
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      margin-top:10px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:var(--gray);
+      max-width:700px;
+      margin:auto;
+      line-height:2;
+    }
+
+    /* SERVICES */
+    .services-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .service-cards{
+      display:grid;
+      gap:25px;
+    }
+
+    .service-card{
+      background:white;
+      padding:28px;
+      border-radius:24px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.05);
+      transition:0.3s;
+      border:1px solid transparent;
+    }
+
+    .service-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(20,184,166,0.2);
+    }
+
+    .service-card i{
+      width:70px;
+      height:70px;
+      border-radius:18px;
+      background:rgba(20,184,166,0.1);
+      color:var(--primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.7rem;
+      margin-bottom:20px;
+    }
+
+    .service-card h3{
+      margin-bottom:12px;
+      font-size:1.3rem;
+    }
+
+    .service-card p{
+      color:var(--gray);
+      line-height:1.9;
+    }
+
+    .services-image img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+    }
+
+    /* INSURANCE */
+    .insurance-box{
+      margin-top:30px;
+      background:var(--gradient);
+      color:white;
+      text-align:center;
+      padding:22px;
+      border-radius:24px;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      letter-spacing:0.5px;
+    }
+
+    /* TESTIMONIALS */
+    .testimonial-rating{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      margin-bottom:50px;
+      font-size:1.2rem;
+      font-weight:700;
+      color:var(--primary);
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .testimonial-card{
+      background:white;
+      border-radius:26px;
+      padding:30px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.05);
+      position:relative;
+      transition:0.3s;
+    }
+
+    .testimonial-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .quote-icon{
+      position:absolute;
+      top:25px;
+      left:25px;
+      font-size:2rem;
+      color:rgba(20,184,166,0.15);
+    }
+
+    .stars{
+      color:#fbbf24;
+      margin-bottom:15px;
+    }
+
+    .testimonial-card p{
+      line-height:2;
+      color:var(--gray);
+      margin-bottom:20px;
+    }
+
+    .testimonial-card h4{
+      color:var(--dark);
+      font-size:1rem;
+    }
+
+    /* CONTACT */
+    .contact{
+      background:linear-gradient(to bottom,#ffffff,#f0fdfa);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .contact-card{
+      background:white;
+      border-radius:28px;
+      padding:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .contact-card h3{
+      margin-bottom:25px;
+      color:var(--primary);
+      font-size:1.5rem;
+    }
+
+    .contact-item{
+      display:flex;
+      align-items:flex-start;
+      gap:15px;
+      margin-bottom:22px;
+    }
+
+    .contact-item i{
+      width:52px;
+      height:52px;
+      background:rgba(20,184,166,0.1);
+      color:var(--primary);
+      border-radius:15px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.2rem;
+      flex-shrink:0;
+    }
+
+    .contact-item h4{
+      margin-bottom:6px;
+    }
+
+    .contact-item p,
+    .contact-item a{
+      color:var(--gray);
+      line-height:1.8;
+    }
+
+    .contact-item a:hover{
+      color:var(--primary);
+    }
+
+    .working-hours{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .hour-row{
+      display:flex;
+      justify-content:space-between;
+      padding-bottom:12px;
+      border-bottom:1px solid var(--border);
+      font-weight:600;
+    }
+
+    .closed{
+      color:#ef4444;
+    }
+
+    /* FOOTER */
+    footer{
+      background:var(--dark);
+      color:white;
+      padding:35px 0;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .footer-socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .footer-socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      transition:0.3s;
+    }
+
+    .footer-socials a:hover{
+      background:var(--secondary);
+      transform:translateY(-4px);
+    }
+
+    /* MOBILE */
+    @media(max-width:992px){
+
+      .hero-content,
+      .services-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text{
+        order:2;
+        text-align:center;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .hero-image{
+        order:1;
+      }
+
+      .floating-card{
+        left:50%;
+        transform:translateX(-50%);
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero-text h1{
+        font-size:2.4rem;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero{
+        padding-top:110px;
+      }
+
+      .hero-text h1{
+        font-size:2rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .floating-card{
+        width:90%;
+        bottom:-30px;
+      }
+
+      .btn{
+        width:100%;
+        justify-content:center;
+      }
+
+      .footer-content{
+        flex-direction:column;
+        text-align:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+
+      <div class="logo">
+        <h2>عيادة السعد لطب الأسنان</h2>
+        <span>Al Saad Dental Clinic</span>
+      </div>
+
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#reviews">التقييمات</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+
+      <a href="tel:+971505007764" class="nav-btn">
+        <i class="fa-solid fa-phone"></i>
+        احجز الآن
+      </a>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+
+        <div class="badge">
+          <i class="fa-solid fa-star"></i>
+          تقييم 4.8 نجوم • +110 مراجعة
+        </div>
+
+        <h1>
+          ابتسامة صحية تبدأ من
+          <span>عيادة السعد</span>
+        </h1>
+
+        <p>
+          تجربة طبية راقية تجمع بين الخبرة، الراحة، والتقنيات الحديثة في طب الأسنان داخل إمارة الشارقة.
+          نحن نهتم بأدق التفاصيل لنمنحك ابتسامة مثالية بثقة كاملة.
+        </p>
+
+        <div class="quote">
+          "Keep smiles Great 😊"
+        </div>
+
+        <div class="hero-buttons">
+
+          <a href="https://wa.me/971505007764" class="btn btn-primary" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i>
+            تواصل عبر واتساب
+          </a>
+
+          <a href="#services" class="btn btn-outline">
+            <i class="fa-solid fa-tooth"></i>
+            استكشف خدماتنا
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        <img src="photo1.jpg" alt="Al Saad Dental Clinic">
+
+        <div class="floating-card">
+          <i class="fa-solid fa-shield-heart"></i>
+
+          <div>
+            <h4>رعاية طبية موثوقة</h4>
+            <p>ACCEPTS MOST OF THE INSURANCE COMPANIES</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+
+      <div class="section-title">
+        <span>خدماتنا المميزة</span>
+        <h2>أحدث تقنيات طب الأسنان</h2>
+        <p>
+          نقدم مجموعة متكاملة من خدمات طب الأسنان التجميلية والعلاجية بأعلى معايير الجودة والراحة.
+        </p>
+      </div>
+
+      <div class="services-wrapper">
+
+        <div class="service-cards">
+
+          <div class="service-card">
+            <i class="fa-solid fa-teeth-open"></i>
+            <h3>تجميل وتبييض الأسنان</h3>
+            <p>
+              حلول تجميلية احترافية تمنحك ابتسامة ناصعة ومظهرًا أكثر ثقة باستخدام أحدث التقنيات الحديثة.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <i class="fa-solid fa-baby"></i>
+            <h3>طب أسنان الأطفال</h3>
+            <p>
+              رعاية لطيفة وآمنة للأطفال ضمن بيئة مريحة تساعدهم على الشعور بالاطمئنان أثناء العلاج.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <i class="fa-solid fa-kit-medical"></i>
+            <h3>خدمات الطوارئ</h3>
+            <p>
+              سرعة في التعامل مع حالات الأسنان الطارئة وتقديم العلاج المناسب بأعلى مستوى من العناية.
+            </p>
+          </div>
+
+          <div class="insurance-box">
+            ACCEPTS MOST OF THE INSURANCE COMPANIES
+          </div>
+
+        </div>
+
+        <div class="services-image">
+          <img src="photo2.jpg" alt="Dental Services">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews">
+    <div class="container">
+
+      <div class="section-title">
+        <span>آراء المرضى</span>
+        <h2>ثقة المرضى هي فخرنا</h2>
+        <p>
+          نفتخر بالتقييمات الإيجابية والتجارب الرائعة التي يشاركها مرضانا بعد زيارتهم لعيادة السعد.
+        </p>
+      </div>
+
+      <div class="testimonial-rating">
+        <i class="fa-solid fa-star"></i>
+        4.8 Stars Rating Based on 110 Reviews
+      </div>
+
+      <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "شكر خاص لدكتور رياض وتجربة فريدة من نوعها وكادر طبي فاهم في شغلة ويهتمون لمصلحة المريض. تجربتي قلع ضرس العقل وكان عندي تخوف ولكن تمت العملية بدون ألم وخلال دقائق..."
+          </p>
+
+          <h4>— M B Z</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "شكراً لعيادة سعد، وشكر خاص للدكتور رياض الناصر ما شاء الله عليه والله مافي منو ايدو كتير خفيفة ومعاملو بتجنن"
+          </p>
+
+          <h4>— Ghaith Fakhri</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "كل الشكر والتقدير لإدارة المركز وأخص بالشكر الدكتور رياض الناصر لكفاءته ومهارته الممتازة وحرفيته في خلع ضرس العقل ومتابعته للمريض واهتمامه به فهو دكتور شاطر جداً وأنصح الجميع التعامل معه"
+          </p>
+
+          <h4>— najm omar</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "بصراحة انا بالصدفة دخلت المركز في الدكتور رياض الناصر دكتور اسنان ما شاء الله كفاءة في العمل وسرعة في الاداء الشكر الجزيل له وللمركز انصح فيه"
+          </p>
+
+          <h4>— نضال الطالب</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "أود أن أتقدم بجزيل الشكر والعرفان إلى إدارة وكامل الكادر الطبي على استضافتي للعمل في عيادة السعد والخدمات التي تقدمها للمرضى والرعاية الصحية"
+          </p>
+
+          <h4>— Dr. Reyad Alnasser</h4>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+
+      <div class="section-title">
+        <span>تواصل معنا</span>
+        <h2>جاهزون لخدمتكم</h2>
+        <p>
+          احجز موعدك الآن واستمتع بخدمة احترافية ورعاية متكاملة لابتسامتك.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div class="contact-card">
+
+          <h3>معلومات التواصل</h3>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-phone"></i>
+
+            <div>
+              <h4>الهاتف & واتساب</h4>
+              <a href="tel:+971505007764">+971 50 500 7764</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+
+            <div>
+              <h4>العنوان</h4>
+              <p>
+                شارع التعاون - الخالدية - إمارة الشارقة - الإمارات العربية المتحدة
+              </p>
+              <p>
+                Plus Code: 897G+23 Sharjah, UAE
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-calendar-check"></i>
+
+            <div>
+              <h4>الحجوزات</h4>
+              <p>تحديد المواعيد موصى به</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Working Hours -->
+        <div class="contact-card">
+
+          <h3>ساعات العمل</h3>
+
+          <div class="working-hours">
+
+            <div class="hour-row">
+              <span>السبت - الخميس</span>
+              <span>12:00 PM – 8:00 PM</span>
+            </div>
+
+            <div class="hour-row">
+              <span>الجمعة</span>
+              <span class="closed">مغلق</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Facilities -->
+        <div class="contact-card">
+
+          <h3>الخدمات والمرافق</h3>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-wheelchair"></i>
+
+            <div>
+              <h4>إمكانية الوصول</h4>
+              <p>
+                مدخل صالح للكراسي المتحركة ودورة مياه تستوعب الكراسي المتحركة
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-credit-card"></i>
+
+            <div>
+              <h4>طرق الدفع</h4>
+              <p>
+                NFC • بطاقات ائتمانية • بطاقات خصم • خطط دفع
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <div>
+              <h4>التأمين</h4>
+              <p>
+                نقبل معظم شركات التأمين
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="container footer-content">
+
+      <div>
+        © 2026 عيادة السعد لطب الأسنان — جميع الحقوق محفوظة
+      </div>
+
+      <div class="footer-socials">
+
+        <a href="https://wa.me/971505007764" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="tel:+971505007764">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+
+        <a href="#home">
+          <i class="fa-solid fa-tooth"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+    // Header shadow on scroll
+    window.addEventListener("scroll", function () {
+      const header = document.querySelector("header");
+
+      if (window.scrollY > 20) {
+        header.style.boxShadow = "0 10px 30px rgba(0,0,0,0.06)";
+      } else {
+        header.style.boxShadow = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
